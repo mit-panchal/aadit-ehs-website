@@ -11,7 +11,7 @@ addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
 /* big headlines slide apart as you leave them */
 [['.hero','h1'],['.ghero','h1']].forEach(([s,t])=>{const box=$(s),l=box?[...box.querySelectorAll(t+' span')]:[];
 const pic=box?.querySelector('.big img');
-follow(box,(r,h,w)=>{const c=clamp(-r.top/r.height,0,1),d=c*w*(w<768?.12:.26);l.forEach((x,i)=>x.style.translate=(i%2?d:-d)+'px 0');if(pic)pic.style.scale=1+c*.1})});
+follow(box,(r,h,w)=>{const c=clamp(-r.top/r.height,0,1),d=c*w*(w<768?.12:.26);l.forEach((x,i)=>x.style.translate=-d*[1,.3,.65][i%3]+'px 0');if(pic)pic.style.scale=1+c*.1})});
 /* and this one slides together as it arrives */
 {const box=$('.feature'),l=box?[...box.querySelectorAll('h2 span')]:[];follow(box,(r,h,w)=>{const c=1-clamp((h-r.top)/(h*.85),0,1);l.forEach((x,i)=>x.style.translate=c*w*.13*(i+1)+'px 0')})}
 /* the three business cards move at different speeds */
@@ -22,7 +22,7 @@ follow(box,(r,h,w)=>{const c=clamp(-r.top/r.height,0,1),d=c*w*(w<768?.12:.26);l.
 /* 2. parts below the screen rise in when you reach them */
 const io=new IntersectionObserver(l=>{let n=0;l.filter(e=>e.isIntersecting||e.boundingClientRect.top<0).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left).forEach(e=>{const x=e.target;io.unobserve(x);x.style.animationDelay=Math.min(n++*45,400)+'ms';x.classList.add('go');x.addEventListener('animationend',v=>{if(v.target!==x)return;x.classList.remove('rv','go');x.style.animationDelay=''})})},{rootMargin:'0px 100% -7% 100%'});
 const rise=(s,c='')=>$$(s).forEach(x=>{if(x.offsetParent&&x.getBoundingClientRect().top>innerHeight*.92){x.classList.add('rv');if(c)x.classList.add(c);io.observe(x)}});
-rise('.ehs b','let');rise('.ehs h3,.ehs p,.head,.ehs>.sec,.grid>.tile,.stories .x,.ft,.customers .logos>li,.words a,.about>div>*,.contact h2,.cg>p,.lead p,.mv p,.tl li,.tm li,.hwl>*,.hw li>*,.cul p,.gform>div>*,.gform figure');
+rise('.ehs b','let');rise('.ehs h3,.ehs p,.head,.ehs>.sec,.grid>.tile,.stories .x,.ft,.customers .logos>li,.words a,.about>div>*,.contact h2,.cg>p,.lead p,.mv p,.tl li,.tm li,.hwl>*,.hw li>*,.show li,.cul p,.gform>div>*,.gform figure');
 
 /* 3. a button that follows the mouse over the big pictures */
 if(fine){const go=[['.hero .big','Browse products','products','#all'],['.feature .f1','See workplace products','products','#workplace'],['.about>img','Read our story','about','']];

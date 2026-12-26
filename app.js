@@ -1,6 +1,6 @@
 /* addresses: plain files in the preview, real pages in WordPress (AE is set by the theme) */
 const BASE=window.AE?.base||'',U=(p,h='')=>(window.AE?AE.pages[p]:p+'.html')+h,PU=id=>BY[id]?.u||'product.html#'+id;
-const CO=window.AE?.co||{wa:'919974088293',tel:'079-35007373',mob:'+91 99740 88293',mail:'aadit@aaditehs.com',addr:'Kshetrapal House, 204-205, Azad Society, Gate No:1, Brahmabhatt Hall Lane, Ambawadi, Ahmedabad 380015'};
+const CO=window.AE?.co||{wa:'919898506682',wan:'+91 98985 06682',tel:'079-35007373',mob:'+91 99740 88293',mail:'aadit@aaditehs.com',addr:'Kshetrapal House, 204-205, Azad Society, Gate No:1, Brahmabhatt Hall Lane, Ambawadi, Ahmedabad 380015'};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* header: hides on the way down, returns on the way up */
 const bar=$('#bar'),mega=$('#mega'),openers=[$('#products-btn'),$('#menu-btn')];let last=0;
@@ -42,3 +42,6 @@ r.sort((a,b)=>(b.i!=null)-(a.i!=null));$('#q-r').replaceChildren(...r.slice(0,12
 [$('#search-btn'),$('#search-foot')].forEach(b=>b.onclick=()=>{menu(false);q.value='';find();dlg.showModal();q.focus()});
 [dlg,$('#list')].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 q.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault();if(e.key==='Escape'){e.preventDefault();dlg.close()}});
+
+/* the map loads from Google only after a press */
+$$('[data-map]').forEach(b=>b.onclick=()=>{const f=document.createElement('iframe');f.src='https://maps.google.com/maps?q=Aaditehs&z=15&output=embed';f.title='Map to Aadit eHS Solutions, Ambawadi, Ahmedabad';f.loading='lazy';b.replaceWith(f)});
