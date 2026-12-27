@@ -1,4 +1,4 @@
-window.TILES=[12, 17];
+window.TILES=[5, 8];
 window.TYPES=[["dispensers", "Dispensers", "w"], ["tissue", "Tissue, towels and napkins", "w"], ["hand", "Soap and hand care", "w"], ["chem", "Cleaning chemicals", "w"], ["laundry", "Laundry care", "w"], ["kitchen", "Kitchen care", "w"], ["tools", "Cleaning tools", "w"], ["machine", "Cleaning machines", "w"], ["air", "Bins and air care", "w"], ["sensor", "Smart washroom sensors", "w"], ["gloves", "Gloves", "k"], ["clean", "Cleanroom wear", "k"], ["cloth", "Wipers and cloths", "k"]];
 window.PRODUCTS=[
 {"id":"88808","n":"Kimtech A5 sterile boot covers with ties, One size","b":"Ansell","t":"clean","c":"88808","no":"PROD03335","r":"88808 KTP A5 STRL CLEAN ROOM BOOTS 1X100 AN","k":"25 pairs per bag, 4 bags per case","s":[["Size","One size"],["Material","Spunbond Meltblown Spunbond"],["Colour","White"],["Sterile","Yes"],["Cleanroom class","ISO Class 5"],["Sizes made","Universal, S/M, XL/2XL"]],"d":"x","f":"kimtech-a5-sterile-cleanroom-apparel-boot-covers-with-ties","i":0,"g":[0]},

@@ -71,7 +71,7 @@ if(k==='f'){const r=PRODUCTS.filter(p=>p.t===v&&(x==='mat'?SP(p,'Material').toLo
 if(k==='p')return card(v);if(k==='pa')return attr(v,x);
 if(k==='add'){toggle(v);return say(list.includes(v)?`Saved. My List now has ${plural(list.length)}.`:'Removed from My List.',{c:['=p:'+v,'quote','=menu:products'],l:['list']})}
 if(k==='pdf'){const b=document.createElement('button');say('Making the PDF now.',{c:askP(v).slice(0,4)});return savePDF([v],b)}
-if(k==='cmp'){const p=BY[v],r=PRODUCTS.filter(q=>q!==p&&q.t===p.t&&q.s).sort((a,b)=>(base(b)===base(p))-(base(a)===base(p))||(b.b===p.b)-(a.b===p.b)).slice(0,6);return say('Which one should I compare it with?',{h2:r.map(q=>[q.n,U('compare','#'+v+'--'+q.id)])})}};
+if(k==='cmp'){const p=BY[v],r=rivals(p).slice(0,6);return say(r.length?'These do the same job. Which one should I compare it with?':'We have no other product that does the same job, so there is nothing useful to compare.',{h2:r.map(q=>[q.n,U('compare','#'+v+'--'+q.id)])})}};
 /* ---- typed questions ---- */
 const STOP=new Set('a an the for of to in on with and or i we you me my is are do does have has need want please show give any some it this that what which your can looking find get from at be by product products item items best good about tell'.split(' '));
 const stem=w=>w.length>3?w.replace(/(ies)$/,'y').replace(/(sses|shes|ches|xes)$/,m=>m.slice(0,-2)).replace(/([^s])s$/,'$1'):w;

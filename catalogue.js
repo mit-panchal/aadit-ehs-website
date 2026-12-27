@@ -1,18 +1,33 @@
-/* catalogue: filters live in the page, the chosen category lives in the address (#dispensers) */
+/* catalogue: the chosen category lives in the address (#dispensers); ticks, sort and "show more" are remembered for the Back button */
 const NAMES={w:'Washroom',k:'Workplace'},KEY={washroom:'w',workplace:'k'},TYPE=Object.fromEntries(TYPES.map(t=>[t[0],t]));
-const ORD=Object.fromEntries(TYPES.map((t,i)=>[t[0],i]));let biz='',type='',on={b:new Set,col:new Set},shown=24,from=0;
-const colour=p=>{const c=(p.s||[]).find(s=>s[0]==='Colour');return c?c[1].replace('Dark Magenta','Magenta'):''};
+const ORD=Object.fromEntries(TYPES.map((t,i)=>[t[0],i])),STEP=24;let biz='',type='',on={},shown=STEP,from=0;
+const colour=p=>spec(p,'Colour').replace('Dark Magenta','Magenta');
+/* the filter groups. Each one reads its value from a product */
+const SETS=[['b','Brand',p=>p.b],['t','Product type',p=>type?'':TYPE[p.t][1]],['c','Colour',colour]];
+const fresh=()=>Object.fromEntries(SETS.map(s=>[s[0],new Set]));
 const base=()=>PRODUCTS.filter(p=>(!type||p.t===type)&&(!biz||TYPE[p.t][2]===biz));
-const count=(l,f)=>{const m=new Map;l.forEach(p=>{const v=f(p);v&&m.set(v,(m.get(v)||0)+1)});return [...m].sort((a,b)=>b[1]-a[1])};
-const result=()=>{const l=base().filter(p=>(!on.b.size||on.b.has(p.b))&&(!on.col.size||on.col.has(colour(p)))),s=$('#sort').value;
+const passes=(p,skip)=>SETS.every(([k,,f])=>k===skip||!on[k].size||on[k].has(f(p)));
+const result=()=>{const l=base().filter(p=>passes(p)),s=$('#sort').value;
 if(s==='n')l.sort((a,b)=>a.n.localeCompare(b.n,'en',{numeric:true}));else if(s==='b')l.sort((a,b)=>a.b.localeCompare(b.b)||a.n.localeCompare(b.n));else l.sort((a,b)=>(b.i!=null)-(a.i!=null)||ORD[a.t]-ORD[b.t]);return l};
-const boxes=(t,k,vals)=>{if(vals.length<2)return null;const d=document.createElement('details');d.open=true;d.innerHTML=`<summary>${t}</summary>`;const w=document.createElement('div');vals.forEach(([v,n])=>{const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.checked=on[k].has(v);i.onchange=()=>{i.checked?on[k].add(v):on[k].delete(v);shown=24;list_()};const s=document.createElement('span');s.textContent=v;const c=document.createElement('small');c.textContent=n;l.append(i,s,c);w.append(l)});d.append(w);return d};
-const filters=()=>{const l=base();$('#filters').replaceChildren(...[boxes('Brand','b',count(l,p=>p.b)),boxes('Colour','col',count(l,colour))].filter(Boolean));const none=!$('#filters').children.length;$('#fbtn').hidden=none;$('.cwrap').classList.toggle('wide',none)};
-const list_=()=>{const r=result();$('#cgrid').replaceChildren(...r.slice(0,shown).map((p,i)=>{const e=tile(p);if(i>=from){e.classList.add('fi');e.style.setProperty('--i',Math.min(i-from,11))}return e}));from=0;marks();$('#ccount').textContent=r.length+(r.length===1?' product':' products');$('#cmore').hidden=r.length<=shown;$('#cmore').textContent='Show '+Math.min(24,r.length-shown)+' more';$('#cnone').hidden=!!r.length;const n=on.b.size+on.col.size;$('#fbtn').textContent=n?`Filters (${n})`:'Filters'};
-const page=()=>{const h=location.hash.slice(1);biz=KEY[h]||'';type=TYPE[h]?h:'';on={b:new Set,col:new Set};shown=24;const g=type?TYPE[type][2]:biz,t=type?TYPE[type][1]:biz?NAMES[biz]:'Products';
-$('#ct').textContent=t;$('#crumb').textContent=t;$('#ctop').dataset.g=g;document.title=t+' | Aadit eHS';
+const say=n=>n+(n===1?' product':' products'),ticks=()=>SETS.flatMap(([k])=>[...on[k]].map(v=>[k,v]));
+/* tick boxes are made once for a category; the numbers beside them change with every tick */
+let rows=[];const filters=()=>{const all=base();rows=[];const l=SETS.map(([k,name,f])=>{const m=new Map;all.forEach(p=>{const v=f(p);v&&m.set(v,(m.get(v)||0)+1)});if(m.size<2)return null;
+const d=document.createElement('details');d.open=innerWidth>1000||k==='b';d.innerHTML='<summary></summary><div></div>';d.firstChild.textContent=name;[...m].sort((a,b)=>b[1]-a[1]).forEach(([v])=>{const w=document.createElement('label'),i=document.createElement('input'),s=document.createElement('span'),c=document.createElement('small');i.type='checkbox';s.textContent=v;i.onchange=()=>{i.checked?on[k].add(v):on[k].delete(v);change()};w.append(i,s,c);d.lastChild.append(w);rows.push({k,v,f,i,w,c})});return d}).filter(Boolean);
+const go=document.createElement('button');go.className='btn main';go.id='fgo';go.onclick=()=>{panel(false);top_()};$('#filters').replaceChildren(...l,go);$('#fbtn').hidden=!l.length;$('.cwrap').classList.toggle('wide',!l.length)};
+const numbers=()=>{const all=base();rows.forEach(r=>{const n=all.filter(p=>r.f(p)===r.v&&passes(p,r.k)).length;r.c.textContent=n;r.i.checked=on[r.k].has(r.v);r.i.disabled=!n&&!r.i.checked;r.w.classList.toggle('off',r.i.disabled)})};
+/* what is chosen now, each with its own remove button */
+const chosen=()=>{const t=ticks();$('#chosen').hidden=!t.length;$('#chosen').replaceChildren(...t.map(([k,v])=>{const b=document.createElement('button');b.textContent=v;b.setAttribute('aria-label','Remove filter '+v);b.onclick=()=>{on[k].delete(v);change();($('#chosen button')||$('#sort')).focus({preventScroll:true})};return b}),...(t.length?[Object.assign(document.createElement('button'),{textContent:'Clear all',className:'all',onclick:clear})]:[]))};
+const clear=()=>{on=fresh();change()};
+const top_=()=>{const y=$('.cbar').getBoundingClientRect().top+scrollY-bar.offsetHeight;if(scrollY>y)scrollTo({top:y,behavior:'instant'})};
+const keep=()=>{try{history.replaceState({on:Object.fromEntries(SETS.map(([k])=>[k,[...on[k]]])),shown,sort:$('#sort').value},'')}catch{}};
+const change=()=>{shown=STEP;from=0;list_();if(innerWidth>1000)top_()};
+const list_=()=>{const r=result(),n=ticks().length;$('#cgrid').classList.remove('pl');$('#cgrid').replaceChildren(...r.slice(0,shown).map((p,i)=>{const e=tile(p);if(i>=from){e.classList.add('fi');e.style.setProperty('--i',Math.min(i-from,11))}return e}));from=0;marks();numbers();chosen();keep();
+$('#ccount').textContent=say(r.length);$('#fgo')&&($('#fgo').textContent=r.length?'Show '+say(r.length):'No products');$('#cmore').hidden=r.length<=shown;$('#cmore').textContent='Show '+Math.min(STEP,r.length-shown)+' more';$('#cnone').hidden=!!r.length;$('#cnone p').textContent=r.length?'':'No products match these filters.';$('#fbtn').textContent=n?`Filters (${n})`:'Filters'};
+const page=()=>{const h=location.hash.slice(1),was=history.state;biz=KEY[h]||'';type=TYPE[h]?h:'';on=fresh();shown=STEP;if(was?.on){SETS.forEach(([k])=>on[k]=new Set(was.on[k]||[]));shown=was.shown||STEP;$('#sort').value=was.sort||'p'}const g=type?TYPE[type][2]:biz,t=type?TYPE[type][1]:biz?NAMES[biz]:'Products';
+$('#ct').textContent=t;$('#crumb').textContent=t;$('#ctop').dataset.g=g;document.title=t+' | Aadit eHS';$$('.cint').forEach(p=>p.hidden=!!type||p.dataset.for!==biz);
 $('#types').replaceChildren(...[[g?(g==='w'?'washroom':'workplace'):'all',g?'All '+NAMES[g].toLowerCase():'All'],...TYPES.filter(x=>!g||x[2]===g)].map(([k,n])=>{const a=document.createElement('a');a.href='#'+k;a.textContent=n;if(k===type||(!type&&(k===h||(k==='all'&&!biz))))a.setAttribute('aria-current','page');return a}));
 filters();list_()};
-$('#cmore').onclick=()=>{const n=from=shown;shown+=24;list_();$('#cgrid').children[n]?.querySelector('a').focus({preventScroll:true})};$('#sort').onchange=()=>{shown=24;list_()};$('#creset').onclick=()=>{on={b:new Set,col:new Set};filters();list_()};
-$('#fbtn').onclick=()=>{const o=$('#filters').classList.toggle('open');$('#fbtn').setAttribute('aria-expanded',o)};
-addEventListener('hashchange',()=>{page();scrollTo(0,0)});page();
+const panel=o=>{$('#filters').classList.toggle('open',o);$('#fbtn').setAttribute('aria-expanded',o)};
+$('#cmore').onclick=()=>{const n=from=shown;shown+=STEP;list_();$('#cgrid').children[n]?.querySelector('a').focus({preventScroll:true})};$('#sort').onchange=()=>{shown=STEP;list_()};$('#creset').onclick=clear;
+$('#fbtn').onclick=()=>panel(!$('#filters').classList.contains('open'));
+addEventListener('hashchange',()=>{const back=history.state;panel(false);page();if(!back)scrollTo({top:0,behavior:'instant'})});page();
