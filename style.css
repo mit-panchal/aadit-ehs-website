@@ -205,3 +205,11 @@ dialog{transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s,overlay .4
 .mo .tl li{clip-path:inset(100% 0 0 0);transition:clip-path .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*90ms)}.mo .tl.up li{clip-path:inset(0)}
 @media(max-width:1100px){.mo .tl li{clip-path:inset(0 100% 0 0)}}
 @media print{.mo .tl li{clip-path:none}}
+
+/* My List: quantity and who it is from */
+#l-r li>div{display:grid;gap:6px;min-width:0}.qty{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-soft)}.qty input{width:84px;min-height:44px;padding:0 10px;border:1px solid currentColor;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+#l-f{display:grid;gap:12px;border-top:1px solid var(--line);margin-top:14px;padding-top:18px}#l-f h3{margin:0;font:500 22px/1.2 var(--d);letter-spacing:-.03em}#l-f label{display:grid;gap:6px;font-size:15px}#l-f input{min-height:46px;padding:0 12px;border:1px solid var(--ink);background:#fff;font:inherit;font-size:16px}
+.keepn{font-size:14px;line-height:1.45}#q-o{margin:0 var(--m) 28px}#q-r .th.none{font-size:13px}
+.svc{padding:0 var(--m);font-size:clamp(17px,1.35vw,21px);max-width:44em;margin:0 0 22px}.svc.n{font-size:16px;margin:0;padding-top:16px;padding-bottom:16px}
+.cx.own{grid-template-columns:repeat(4,1fr)}.cx.five{grid-template-columns:repeat(5,1fr)}.cx span b{font:500 clamp(24px,2.2vw,38px)/1.05 var(--d);letter-spacing:-.04em;color:#06301a;text-align:center}.cx.own .u{display:inline-block;padding:10px 0;margin-top:4px}
+@media(max-width:1100px){.cx.own{grid-template-columns:1fr 1fr}.cx.five{grid-template-columns:repeat(3,1fr)}}@media(max-width:767px){.cx.five{grid-template-columns:1fr 1fr}.cx.five li:last-child{grid-column:1/-1}}
