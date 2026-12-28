@@ -5,10 +5,12 @@ const colour=p=>spec(p,'Colour').replace('Dark Magenta','Magenta');
 /* the filter groups. Each one reads its value from a product */
 const SETS=[['b','Brand',p=>p.b],['t','Product type',p=>type?'':TYPE[p.t][1]],['c','Colour',colour]];
 const fresh=()=>Object.fromEntries(SETS.map(s=>[s[0],new Set]));
-const base=()=>PRODUCTS.filter(p=>(!type||p.t===type)&&(!biz||TYPE[p.t][2]===biz));
+let hits=null;const base=()=>(hits||PRODUCTS).filter(p=>(!type||p.t===type)&&(!biz||TYPE[p.t][2]===biz));
+/* recommended order: one from each kind of product in turn, photos first, so the whole range shows at the top */
+const mix=l=>{const g=new Map,seen=new Set;[...l].sort((a,b)=>(b.i!=null)-(a.i!=null)||ORD[a.t]-ORD[b.t]).forEach(p=>{const again=seen.has(p.q);seen.add(p.q);const k=(p.i!=null?0:2)+(again?1:0),m=g.get(k)||g.set(k,new Map).get(k),n=type?job(p):p.t;(m.get(n)||m.set(n,[]).get(n)).push(p)});return[...g].sort((a,b)=>a[0]-b[0]).flatMap(([,m])=>{const r=[...m.values()],o=[];for(let i=0;r.some(x=>i<x.length);i++)r.forEach(x=>i<x.length&&o.push(x[i]));return o})};
 const passes=(p,skip)=>SETS.every(([k,,f])=>k===skip||!on[k].size||on[k].has(f(p)));
 const result=()=>{const l=base().filter(p=>passes(p)),s=$('#sort').value;
-if(s==='n')l.sort((a,b)=>a.n.localeCompare(b.n,'en',{numeric:true}));else if(s==='b')l.sort((a,b)=>a.b.localeCompare(b.b)||a.n.localeCompare(b.n));else l.sort((a,b)=>(b.i!=null)-(a.i!=null)||ORD[a.t]-ORD[b.t]);return l};
+if(s==='n')l.sort((a,b)=>a.n.localeCompare(b.n,'en',{numeric:true}));else if(s==='b')l.sort((a,b)=>a.b.localeCompare(b.b)||a.n.localeCompare(b.n));else return hits?l:mix(l);return l};
 const say=n=>n+(n===1?' product':' products'),ticks=()=>SETS.flatMap(([k])=>[...on[k]].map(v=>[k,v]));
 /* tick boxes are made once for a category; the numbers beside them change with every tick */
 let rows=[];const filters=()=>{const all=base();rows=[];const l=SETS.map(([k,name,f])=>{const m=new Map;all.forEach(p=>{const v=f(p);v&&m.set(v,(m.get(v)||0)+1)});if(m.size<2)return null;
@@ -23,9 +25,9 @@ const keep=()=>{try{history.replaceState({on:Object.fromEntries(SETS.map(([k])=>
 const change=()=>{shown=STEP;from=0;list_();if(innerWidth>1000)top_()};
 const list_=()=>{const r=result(),n=ticks().length;$('#cgrid').classList.remove('pl');$('#cgrid').replaceChildren(...r.slice(0,shown).map((p,i)=>{const e=tile(p);if(i>=from){e.classList.add('fi');e.style.setProperty('--i',Math.min(i-from,11))}return e}));from=0;marks();numbers();chosen();keep();
 $('#ccount').textContent=say(r.length);$('#fgo')&&($('#fgo').textContent=r.length?'Show '+say(r.length):'No products');$('#cmore').hidden=r.length<=shown;$('#cmore').textContent='Show '+Math.min(STEP,r.length-shown)+' more';$('#cnone').hidden=!!r.length;$('#cnone p').textContent=r.length?'':'No products match these filters.';$('#fbtn').textContent=n?`Filters (${n})`:'Filters'};
-const page=()=>{const h=location.hash.slice(1),was=history.state;biz=KEY[h]||'';type=TYPE[h]?h:'';on=fresh();shown=STEP;if(was?.on){SETS.forEach(([k])=>on[k]=new Set(was.on[k]||[]));shown=was.shown||STEP;$('#sort').value=was.sort||'p'}const g=type?TYPE[type][2]:biz,t=type?TYPE[type][1]:biz?NAMES[biz]:'Products';
+const page=()=>{const h=location.hash.slice(1),was=history.state,find=h.startsWith('find-')?decodeURIComponent(h.slice(5)):'',made=h.startsWith('brand-')?[...new Set(PRODUCTS.map(p=>p.b))].find(b=>slug(b)===h.slice(6)):'';if(find){const{w,r}=seek(find),rank=p=>w.reduce((n,x)=>n+has(norm(p.n),x)*2+norm(p.n).includes(x),0);hits=r.sort((a,b)=>rank(b)-rank(a)||(b.i!=null)-(a.i!=null))}else hits=null;biz=KEY[h]||'';type=TYPE[h]?h:'';on=fresh();shown=STEP;if(was?.on){SETS.forEach(([k])=>on[k]=new Set(was.on[k]||[]));shown=was.shown||STEP;$('#sort').value=was.sort||'p'}const g=type?TYPE[type][2]:biz,t=find?'“'+find+'”':made?made:type?TYPE[type][1]:biz?NAMES[biz]:'Products';if(made&&!was?.on)on.b.add(made);
 $('#ct').textContent=t;$('#crumb').textContent=t;$('#ctop').dataset.g=g;document.title=t+' | Aadit eHS';$$('.cint').forEach(p=>p.hidden=!!type||p.dataset.for!==biz);
-$('#types').replaceChildren(...[[g?(g==='w'?'washroom':'workplace'):'all',g?'All '+NAMES[g].toLowerCase():'All'],...TYPES.filter(x=>!g||x[2]===g)].map(([k,n])=>{const a=document.createElement('a');a.href='#'+k;a.textContent=n;if(k===type||(!type&&(k===h||(k==='all'&&!biz))))a.setAttribute('aria-current','page');return a}));
+$('#types').replaceChildren(...[[g?(g==='w'?'washroom':'workplace'):'all',g?'All '+NAMES[g].toLowerCase():'All'],...TYPES.filter(x=>!g||x[2]===g)].map(([k,n])=>{const a=document.createElement('a');a.href='#'+k;a.textContent=n;if(k===type||(!type&&(k===h||(k==='all'&&!biz&&!find&&!made))))a.setAttribute('aria-current','page');return a}));
 filters();list_()};
 const panel=o=>{$('#filters').classList.toggle('open',o);$('#fbtn').setAttribute('aria-expanded',o)};
 $('#cmore').onclick=()=>{const n=from=shown;shown+=STEP;list_();$('#cgrid').children[n]?.querySelector('a').focus({preventScroll:true})};$('#sort').onchange=()=>{shown=STEP;list_()};$('#creset').onclick=clear;

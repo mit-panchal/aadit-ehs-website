@@ -44,7 +44,7 @@ w.querySelectorAll('a').forEach(a=>{const k=a.hash.slice(1),p=PRODUCTS.find(p=>p
 const put=v=>{tx=innerWidth*.085+8;ty=clamp(v.clientY,f.offsetHeight/2+20,innerHeight-f.offsetHeight/2-20)};w.addEventListener('pointermove',put);w.addEventListener('pointerleave',off);addEventListener('scroll',()=>{if(want)off()},{passive:true})}}
 
 /* 6. brands move in one line, with a pause button */
-{const s=$('.brands'),u=s?.querySelector('.logos');if(u){const box=document.createElement('div');box.className='strip';u.before(box);const two=u.cloneNode(true);two.setAttribute('aria-hidden','true');box.append(u,two);
+{const s=$('.brands.gb'),u=s?.querySelector('.logos');if(u){const box=document.createElement('div');box.className='strip';u.before(box);const two=u.cloneNode(true);two.setAttribute('aria-hidden','true');box.append(u,two);
 const b=document.createElement('button');b.className='btn hold';b.textContent='Pause';b.onclick=()=>{const p=box.classList.toggle('off');b.textContent=p?'Play':'Pause'};b.setAttribute('aria-label','Pause or play the moving brand logos');s.querySelector('.head').append(b);
 new IntersectionObserver(l=>box.classList.toggle('run',l[0].isIntersecting)).observe(box)}}
 

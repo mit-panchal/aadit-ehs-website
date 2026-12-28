@@ -21,6 +21,7 @@ const st=()=>{p.disabled=g.scrollLeft<4;n.disabled=g.scrollLeft+g.clientWidth>g.
 if($(".customers")){const cg=$('.customers .logos'),ca=$('#cu-all'),tabs=$$('.tabs button');const show=(t,all)=>{tabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));cg.classList.toggle('all',!!t||all);[...cg.children].forEach(l=>l.hidden=!!t&&l.dataset.g!==t);ca.hidden=!!t;ca.style.display=t?'none':'';ca.setAttribute('aria-expanded',all);ca.textContent=all?'Show fewer':'Show all 74'};
 tabs.forEach(b=>b.onclick=()=>show(b.dataset.t,false));ca.onclick=()=>show('',!cg.classList.contains('all'));}
 /* products */
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const BY=Object.fromEntries(PRODUCTS.map(p=>[p.id,p])),[TC]=TILES;
 /* one product can come in several colours, sizes or packs. kin() is the same for all of them, job() is the same for products that do the same work */
 const spec=(p,k)=>(p.s||[]).find(s=>s[0]===k)?.[1]||'';
@@ -38,6 +39,10 @@ const rivals=(p,not=[])=>{const j=job(p);if(!j||!p.s)return[];const used=new Set
 const TWIN=PRODUCTS.reduce((m,p)=>(m[p.n]=(m[p.n]||0)+1,m),{});
 const thumb=p=>{const s=document.createElement('span');s.className='th';if(p.im){s.style.background=`#fff url("${encodeURI(p.im)}") center/contain no-repeat`}else if(p.i==null){s.classList.add('none');s.textContent=p.b}else{const k=p.i%(TC*TC);s.style.backgroundImage=`url(${BASE}img/sheets/t${Math.floor(p.i/(TC*TC))}.webp)`;s.style.backgroundPosition=`${(k%TC)/(TC-1)*100}% ${Math.floor(k/TC)/(TC-1)*100}%`}return s};
 const tile=p=>{const li=document.createElement('li');li.className='tile'+(p.i==null?' text':'');const a=document.createElement('a');a.href=PU(p.id);const ph=document.createElement('span');ph.className='ph';const n=document.createElement('span');n.className='n';n.textContent=p.n;if(p.i==null){ph.append(n)}else ph.append(thumb(p));const c=document.createElement('span');c.className='c';c.textContent=[p.b,p.c||p.k,TWIN[p.n]>1&&sizeOf(p)].filter(Boolean).join(' · ');a.append(ph,...(p.i==null?[]:[n]),c);const b=document.createElement('button');b.className='add';b.dataset.code=p.id;b.setAttribute('aria-label','Add '+p.n+' to My List');li.append(a,b);return li};
+/* phone numbers: 10 digits or more, not one digit repeated. India mobiles start with 6 to 9 */
+const phoneBad=v=>{let d=v.replace(/\D/g,'');if(/^(0091|91)\d{10}$/.test(d))d=d.slice(-10);if(!/^\s*\+(?!91)/.test(v)&&d.length===11&&d[0]==='0')d=d.slice(1);return d.length<10||d.length>14||/^(\d)\1+$/.test(d)||(d.length===10&&/^[01]/.test(d))?'Please type a correct phone number, for example 98765 43210.':''};
+/* what people type stays if the page reloads, until the tab closes */
+const remember=(key,ids)=>{const el=ids.map(i=>$('#'+i));try{const o=JSON.parse(sessionStorage.getItem(key)||'{}');el.forEach(x=>{if(o[x.id]!=null)x.value=o[x.id]})}catch{}document.addEventListener('input',()=>{try{sessionStorage.setItem(key,JSON.stringify(Object.fromEntries(el.map(x=>[x.id,x.value]))))}catch{}})};
 /* My List, remembered on this device */
 let list=[];const load=()=>{try{list=(JSON.parse(localStorage.getItem('aadit-list'))||[]).filter(c=>BY[c])}catch{}};load();
 const marks=()=>{$('#count').textContent=list.length;$$('.add').forEach(b=>b.setAttribute('aria-pressed',list.includes(b.dataset.code)));$$('[data-big]').forEach(b=>b.textContent=list.includes(b.dataset.big)?'Saved in My List':'Add to My List')};
@@ -60,7 +65,10 @@ const seek=t=>{const w=norm(t).trim().split(/\s+/).filter(x=>x&&!['for','the','a
 const fix=w.map(x=>{if(/\d/.test(x)||x.length<4||HAY.some(h=>has(h[1],x)))return x;const m=x.length>5?2:1;let b=x,d=m+1;VOC.forEach(v=>{const n=far(x,v,m);if(n<d){d=n;b=v}});return b});return{w,r:run(fix),fix:fix.join(' ')}};
 const dlg=$('#search'),q=$('#q');const find=()=>{const{w,r,fix}=seek(q.value);const rank=p=>w.reduce((n,x)=>n+has(norm(p.n),x)*2+norm(p.n).includes(x),0);r.sort((a,b)=>rank(b)-rank(a)||(b.i!=null)-(a.i!=null));
 $('#q-n').textContent=!w.length?`Search ${PRODUCTS.length} products`:r.length?`${r.length} found${fix?' for “'+fix+'”':''}${r.length>12?', first 12 shown':''}`:'Nothing found. Try a product code, or a word like soap, towel or glove.';
-$('#q-r').replaceChildren(...r.slice(0,12).map(p=>{const li=document.createElement('li'),a=document.createElement('a');a.href=PU(p.id);a.onclick=()=>dlg.close();a.append(thumb(p));[p.n,TYPES.find(t=>t[0]===p.t)[1],[p.b,p.c].filter(Boolean).join(' · ')].forEach((x,i)=>{const e=document.createElement(i?'span':'b');e.textContent=x;a.append(e)});li.append(a);return li}))};q.oninput=find;
+$('#q-r').replaceChildren(...r.slice(0,12).map(p=>{const li=document.createElement('li'),a=document.createElement('a');a.href=PU(p.id);a.onclick=()=>dlg.close();a.append(thumb(p));[p.n,TYPES.find(t=>t[0]===p.t)[1],[p.b,p.c].filter(Boolean).join(' · ')].forEach((x,i)=>{const e=document.createElement(i?'span':'b');e.textContent=x;a.append(e)});li.append(a);return li}));const all=w.length&&r.length>12;$('#q-a').hidden=!all;if(all){$('#q-a').href=results(q.value);$('#q-a').textContent='See all '+r.length+' products'}};
+/* the full result page lives in the catalogue: products.html#find-soap */
+const results=t=>U('products','#find-'+encodeURIComponent(t.trim().toLowerCase()));
+q.oninput=find;q.onkeydown=e=>{if(e.key!=='Enter')return;e.preventDefault();const{w,r}=seek(q.value);if(!w.length||!r.length)return;dlg.close();location.href=r.length===1?PU(r[0].id):results(q.value)};$('#q-a').onclick=()=>dlg.close();
 $('#search-btn').onclick=()=>{menu(false);q.value='';find();dlg.showModal();q.focus()};
 [dlg,$('#list')].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 q.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault();if(e.key==='Escape'){e.preventDefault();dlg.close()}});

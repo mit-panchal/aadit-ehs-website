@@ -7,7 +7,7 @@ const row=(t,open)=>{const d=el('details');d.open=open;d.append(el('summary','',
 const page=()=>{const id=window.PID||decodeURIComponent(location.hash.slice(1)).toLowerCase(),p=BY[id],R=$('#pp');R.replaceChildren();
 if(!p){const s=el('section','ctop');s.append(el('h1','','Product not found'));const a=el('a','btn','See all products');a.href=U('products','#all');s.append(a);R.append(s);document.title='Product not found | Aadit eHS';return}
 const T=TYPE[p.t],w=T[2]==='w';document.title=p.n+' | Aadit eHS';
-const top=el('section','pt'),ph=el('div','shots n'+(p.g?.length||0));if(p.g)ph.append(...p.g.map((i,k)=>big(i,p.n+(k?', photo '+(k+1):''))));else{ph.dataset.g=T[2];ph.append(el('p','',p.n))}
+const top=el('section','pt'),ph=el('div','shots n'+(p.g?.length||0));if(p.g?.length>1){ph.tabIndex=0;ph.setAttribute('role','group');ph.setAttribute('aria-label','Photos of '+p.n)}if(p.g)ph.append(...p.g.map((i,k)=>big(i,p.n+(k?', photo '+(k+1):''))));else{ph.dataset.g=T[2];ph.append(el('p','',p.n))}
 const d=el('div','info'),cr=el('p','crumb');[[U('products','#'+(w?'washroom':'workplace')),w?'Washroom':'Workplace'],[U('products','#'+p.t),T[1]]].forEach(([u,n],i)=>{if(i)cr.append(' / ');const a=el('a','',n);a.href=u;cr.append(a)});
 d.append(cr,el('h1','',p.n),el('p','code',[p.b,p.c&&'Code '+p.c].filter(Boolean).join(' · ')));
 /* the same product in other sizes, colours or packs */
