@@ -43,6 +43,10 @@ const tile=p=>{const li=document.createElement('li');li.className='tile'+(p.i==n
 const phoneBad=v=>{let d=v.replace(/\D/g,'');if(/^(0091|91)\d{10}$/.test(d))d=d.slice(-10);if(!/^\s*\+(?!91)/.test(v)&&d.length===11&&d[0]==='0')d=d.slice(1);return d.length<10||d.length>14||/^(\d)\1+$/.test(d)||(d.length===10&&/^[01]/.test(d))?'Please type a correct phone number, for example 98765 43210.':''};
 /* what people type stays if the page reloads, until the tab closes */
 const remember=(key,ids)=>{const el=ids.map(i=>$('#'+i));try{const o=JSON.parse(sessionStorage.getItem(key)||'{}');el.forEach(x=>{if(o[x.id]!=null)x.value=o[x.id]})}catch{}document.addEventListener('input',()=>{try{sessionStorage.setItem(key,JSON.stringify(Object.fromEntries(el.map(x=>[x.id,x.value]))))}catch{}})};
+/* the maker's own catalogue file. Tork only gives its PDF to people who have opened its website, so we open the product there first and then start the download in the same tab */
+const TORK=c=>'https://www.torkglobal.com/api/product-bff/download-product-pdf?sku='+c+'&env=false&filename=';
+const official=(p,cls,short)=>{if(!p.o)return null;const a=document.createElement('a');a.className=cls;a.href=p.o;a.target='_blank';a.rel='noopener';a.textContent=p.w==='l'?'See it on '+p.b+'’s website':(p.w==='s'?'Safety data sheet':p.w==='m'?p.x+' leaflet':short?'Catalogue':'Download catalogue')+' (PDF)';if(short)a.setAttribute('aria-label',a.textContent+', '+p.n);
+if(p.w==='t'){a.rel='';a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;const w=window.open(p.o,'_blank');if(!w)return;e.preventDefault();toast('Opening Tork’s website. The PDF starts in a few seconds.');setTimeout(()=>{try{if(!w.closed)w.location.href=TORK(p.c)}catch{}},5000)}}return a};
 /* My List, remembered on this device */
 let list=[];const load=()=>{try{list=(JSON.parse(localStorage.getItem('aadit-list'))||[]).filter(c=>BY[c])}catch{}};load();
 /* how many of each, also remembered */
