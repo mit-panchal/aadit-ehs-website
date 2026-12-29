@@ -303,3 +303,37 @@ body:has(.gbar:not([hidden])) #toast{bottom:92px}
 .ctop.dv{grid-template-columns:minmax(0,1fr)}.dl{border-right:0}@media(min-width:1001px){.dl .types{grid-template-columns:repeat(4,1fr);width:100%;max-width:1200px}}
 .gh2{padding:0 0 0 var(--m)}.gh2 .gocc{padding:40px var(--m) 44px;display:flex;flex-direction:column}.gh2 .gocc ul{grid-template-columns:1fr 1fr;flex:1}@media(min-width:1001px){.gh2{min-height:560px}}@media(max-width:1000px){.gh2{padding:0}}@media(max-width:600px){.gh2 .gocc{padding:40px 16px}.gh2 .gocc ul{grid-template-columns:1fr}.gh2 .gocc small{padding-top:4px}}
 @media(min-width:768px){.cx.own img{max-height:132px}}
+
+/* 29 December evening: the 14 points of the UX check */
+.rl i{color:#a3210f;font-style:normal;margin-left:3px}.ferr{font-size:15px;line-height:1.35}.need{font-size:15px!important;color:var(--ink-soft)}[aria-invalid=true]{border-color:#a3210f!important}
+#toast button{margin-left:16px;min-height:32px;text-decoration:underline;text-underline-offset:4px;color:inherit}
+.ask{display:flex;align-items:center;gap:8px}.ask svg{display:none}.con~.ask,body:has(#qf) .ask{display:none}
+.quick{display:none}.fold>summary{list-style:none;cursor:default}.fold>summary::-webkit-details-marker{display:none}.gmore{display:none}
+.tile .add{width:auto;min-width:76px;padding:0 14px;font-size:15px;display:flex;align-items:center;justify-content:center}.tile .add::before{content:"Add"}.tile .add[aria-pressed=true]::before{content:"\2713\00a0 Added";font-size:15px}
+.gp{width:auto!important;padding:0 14px;font-size:15px!important;font-style:normal}.gp::before{content:"Pick"!important}.gc:checked+.gp::before{content:"\2713\00a0 Picked"!important;font-size:15px}
+.tile .h,.tile .c{font-size:15px}.tile .c{padding-right:96px}.opt{padding-right:108px}.opt button{font-size:15px}
+.pbar{display:none}
+@media(max-width:1100px){.mega .pic{display:none}}
+@media(max-width:1000px){.quick{display:flex;margin-top:20px}.con .ctop .btn:not(.main){color:#fff;border-color:#fff}}
+@media(max-width:767px){:root{--gap:56px}
+.mega .col{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--m);padding:18px var(--m) 4px}.mega .col .lbl{grid-column:1/-1;margin:0 0 2px}.mega .col .gap{margin-top:14px}.mega summary,.mega .flat,.phone-links a{font-size:18px;min-height:44px;display:flex;align-items:center;padding:4px 0}.phone-links{margin:10px var(--m) 0;padding:12px 0 20px}.phone-links .lbl{margin-bottom:2px}
+.ask{width:52px;height:52px;min-height:0;padding:0;justify-content:center;border-radius:50%}.ask svg{display:block}.ask span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.pbon .ask{bottom:80px}.pbon #toast{bottom:88px}
+.tile .add,.grid .tile .add{position:static;margin:0 12px 12px;order:3;height:44px}.tile .c{padding-right:0;min-height:0}.tile a,.tile:has(.opt) a{padding:12px 12px 10px}.opt{padding:0 10px 10px;gap:4px;min-height:0;margin-top:0}.opt button{min-width:40px;height:44px;padding:0 5px}.opt.co{gap:8px}.opt.co button{width:40px;height:40px;min-width:0}
+.gp{height:44px}
+.pbar{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:14;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s}.pbar.on{transform:none}.pbar .btn{justify-content:center;width:100%;padding:0 10px}.pbon footer{padding-bottom:72px}
+.customers .logos:not(.all) li:nth-child(n+10){display:none}.brands .bgrp:has(.gmore) .logos{display:none}.gmore{display:inline-flex;justify-self:start;margin:0 16px 24px}
+.fold{border-top:1px solid var(--line)}.fold:last-of-type{border-bottom:1px solid var(--line)}.fold>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;min-height:56px}.fold>summary .ch{margin:0;padding:12px 0;font-size:16px;color:var(--ink)}.fold>summary::after{content:"+";font-size:24px}.fold[open]>summary::after{content:"\2212"}}
+@media(prefers-reduced-motion:reduce){.pbar{transition:none}}
+#toast{width:max-content;display:flex;align-items:center;flex-wrap:wrap}
+@media(max-width:767px){.stories li ul,.stories li ol,.stories .cl{display:none}.f1{display:none}.hw img{display:none}}
+
+/* logo loader: first page of a visit only. The page is ready behind it, and it leaves by itself even without scripts */
+#ld{position:fixed;inset:0;z-index:99;background:#fff;display:grid;place-items:center;animation:ldx .01s 4.5s forwards}#ld svg{width:clamp(104px,11vw,150px);height:auto;overflow:visible}
+#ld .g1,#ld .g2{animation:ldg .5s cubic-bezier(.6,0,.2,1) both}#ld .g2{animation-name:ldl}#ld .g1{animation-delay:.22s}
+#ld .s{transform-box:fill-box;transform-origin:50% 50%;animation:lds .42s cubic-bezier(.2,.8,.2,1) calc(.55s + var(--i)*.085s) both,ldw 1.1s ease-in-out calc(1.6s + var(--i)*.09s) infinite}
+#ld.out{transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);pointer-events:none}
+@keyframes ldl{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(-2% 0 0 0)}}@keyframes ldg{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -2% 0 0)}}
+@keyframes lds{from{transform:scaleX(0);opacity:0}to{transform:none;opacity:1}}@keyframes ldw{0%,100%{opacity:1}40%{opacity:.35}}@keyframes ldx{to{visibility:hidden}}
+@media print{#ld{display:none}}
+@media(max-width:767px){.mega .col{padding:12px var(--m) 0}.mega .col .gap{margin-top:6px}.phone-links{margin-top:6px;padding-top:8px}}
+@media(min-width:768px){.tile:has(.opt) .c{padding-right:96px}}
