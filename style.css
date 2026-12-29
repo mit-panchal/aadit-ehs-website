@@ -286,3 +286,15 @@ footer{border-top:0;background:var(--green-900);color:var(--green-100)}.fb{displ
 .cbar p{grid-column:1/3}.fc{align-items:baseline}.hp{width:min(100%,260px);transform:scale(1.06)}@media(hover:hover){.hb a:hover .hp,.hb a:focus-visible .hp{transform:scale(1.2)}.mega .hb a:hover .hp{transform:scale(1.25)}}.mega .hb .hp{transform:none}
 @media(max-width:1000px){.cbar p{grid-column:2}}
 @media(max-width:767px){#ccount span{display:none}.legal{padding-top:6px;padding-bottom:6px}.smt table{min-width:0;font-size:14px}.smt th,.smt td{padding:10px 8px 10px 0}.smt thead th{font-size:15px;overflow-wrap:anywhere}.smt small{font-size:13px}.smt tr>:last-child{padding-left:8px}}
+
+/* 29 December, second look: true product colours in the banner, seven brand logos in a row, small fixes */
+.hb a{background:linear-gradient(to top,var(--green-100) 120px,#fff 120px)}.dv[data-g=k] .hb a{background:linear-gradient(to top,var(--orange-100) 120px,#fff 120px)}#cban,.dv[data-g=k] #cban{background:#fff}.hb small{min-height:2.8em}.dl{border-right:1px solid var(--line)}
+@media(hover:hover){.hb a:hover,.hb a:focus-visible,.dv[data-g=k] .hb a:hover,.dv[data-g=k] .hb a:focus-visible{background:linear-gradient(to top,var(--green-100) 120px,#fff 120px)}.dv[data-g=k] .hb a:hover,.dv[data-g=k] .hb a:focus-visible{background:linear-gradient(to top,var(--orange-100) 120px,#fff 120px)}}
+.mega .pic{background:#fff;border-right:1px solid var(--line)}.mega .hb a,.mega .hb a:hover,.mega .hb a:focus-visible{background:#fff}.mega .hb a+a{border-left:0}
+@media(min-width:1001px){.brands .bgrp .logos{grid-template-columns:repeat(7,1fr)}}
+body:has(.gbar:not([hidden])) #toast{bottom:92px}
+.smq .rows summary{padding:14px 0;gap:16px}
+@media(max-width:1000px){.dl{border-right:0}}
+@media(max-width:767px){.hb a,.dv[data-g=k] .hb a{background:linear-gradient(to top,var(--green-100) 116px,#fff 116px)}.dv[data-g=k] .hb a{background:linear-gradient(to top,var(--orange-100) 116px,#fff 116px)}.smt thead th{font-size:14px;letter-spacing:-.03em;overflow-wrap:normal}.smt th,.smt td{padding-right:6px}}
+.hp{transform-origin:50% 100%}
+.ctop.dv:has(#cban:empty){grid-template-columns:minmax(0,1fr)}.ctop.dv:has(#cban:empty) .dl{border-right:0}@media(min-width:1001px){.ctop.dv:has(#cban:empty) .types{grid-template-columns:repeat(4,1fr)}}
