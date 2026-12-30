@@ -1,5 +1,5 @@
 /* compare 2 to 4 different products; the choice sits in the address, so the page can be shared */
-const TYPE=Object.fromEntries(TYPES.map(t=>[t[0],t]));const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const TYPE=Object.fromEntries([...TYPES,...GTYPES].map(t=>[t[0],t]));const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const ids=()=>decodeURIComponent(location.hash.slice(1)).split('--').filter((x,i,a)=>BY[x]&&a.indexOf(x)===i).slice(0,4);const go=a=>{location.hash=a.join('--')||'none'};
 const and=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l.at(-1);let all=false;
 const page=()=>{const I=ids(),P=I.map(i=>BY[i]),W=$('#cw');W.replaceChildren();

@@ -392,3 +392,11 @@ body:has(.gbar:not([hidden])) #toast{bottom:92px}
 .gcl a small{white-space:normal}.gcl .gwide>div{min-width:0}
 @media(max-width:600px){.smd summary{grid-template-columns:88px minmax(0,1fr) auto;gap:12px;padding-right:12px}.smd .dph{width:88px}}.smd>ul>li{min-width:0}.dn{min-width:0;overflow-wrap:anywhere}
 .cbar select{background-color:transparent}
+
+/* 31 December: separate gifts, one moving row of brands, scroll bar in our colours */
+.gc1{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none}.gc1 .gx{padding-right:14px}.gsee{margin-top:10px;font-weight:500;color:var(--green-700);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.gc1:hover .gsee{text-decoration-thickness:2px}.gc1:focus-visible{outline:2px solid var(--green-600);outline-offset:3px}.gpick .gr .gtk{position:absolute;top:0;right:0;width:104px;height:68px;padding:0;cursor:pointer}.gr li:has(.gtk :checked) img{outline:3px solid var(--green-600);outline-offset:-3px}.gx small{margin-top:auto}.gpick>.gint{padding:0 var(--m);margin:-8px 0 20px;max-width:48em}
+.brands.gb .strip .logos{animation-duration:80s}.brands.gb .strip a{display:block}.brands.gb .strip a:focus-visible{outline:2px solid var(--green-600);outline-offset:-3px}.gb .strip:focus-within .logos{animation-play-state:paused}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:var(--green-600) var(--green-100)}dialog,.cwrap aside,.mega{scrollbar-color:var(--green-600) transparent}}
+::-webkit-scrollbar{width:14px;height:12px}::-webkit-scrollbar-track{background:var(--green-100)}::-webkit-scrollbar-thumb{background:var(--green-600);border:3px solid var(--green-100);border-radius:9px;min-height:48px}::-webkit-scrollbar-thumb:hover,::-webkit-scrollbar-thumb:active{background:var(--orange-500)}::-webkit-scrollbar-corner{background:var(--green-100)}
+html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
+.tile{min-width:0}.tile .c,.tile .n,.info .code{overflow-wrap:anywhere}@media(max-width:420px){.rel .head{flex-wrap:wrap}}
