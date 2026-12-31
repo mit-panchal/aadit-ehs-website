@@ -29,7 +29,9 @@ const clear=()=>{on=fresh();change()};
 const top_=()=>{const y=$('.cbar').getBoundingClientRect().top+scrollY-bar.offsetHeight;if(scrollY>y)scrollTo({top:y,behavior:'instant'})};
 const keep=()=>{try{history.replaceState({on:Object.fromEntries(SETS.map(([k])=>[k,[...on[k]]])),shown,sort:$('#sort').value},'')}catch{}};
 const change=()=>{shown=STEP;from=0;list_();if(innerWidth>1000)top_()};
-const list_=()=>{const r=result(),n=ticks().length;$('#cgrid').classList.remove('pl');const seen=new Set,k=r.filter(p=>!seen.has(p.q)&&seen.add(p.q));/* one card for each product */$('#cgrid').replaceChildren(...k.slice(0,shown).map((p,i)=>{const e=tile(p);if(i>=from){e.classList.add('fi');e.style.setProperty('--i',Math.min(i-from,11))}return e}));from=0;marks();numbers();chosen();keep();
+/* a brand page is only that brand's page while its filter is the one that is ticked */
+let made_='';const head=()=>{if(!made_)return;const o=on.b.size===1&&on.b.has(made_),t=o?made_:'Products';$('#ct').textContent=t;$('#crumb').textContent=t;document.title=t+' | Aadit eHS';const a=$('#types a');if(a)o?a.removeAttribute('aria-current'):a.setAttribute('aria-current','page')};
+const list_=()=>{const r=result(),n=ticks().length;$('#cgrid').classList.remove('pl');const seen=new Set,k=r.filter(p=>!seen.has(p.q)&&seen.add(p.q));/* one card for each product */$('#cgrid').replaceChildren(...k.slice(0,shown).map((p,i)=>{const e=tile(p);if(i>=from){e.classList.add('fi');e.style.setProperty('--i',Math.min(i-from,11))}return e}));from=0;marks();numbers();chosen();keep();head();
 $('#ccount').textContent=say(k.length);if(k.length<r.length){const x=document.createElement('span');x.textContent=' in '+r.length+' sizes, colours and packs';$('#ccount').append(x)}$('#fgo')&&($('#fgo').textContent=r.length?'Show '+say(k.length):'No products');$('#cmore').hidden=k.length<=shown;$('#cmore').textContent='Show '+Math.min(STEP,k.length-shown)+' more';$('#cnone').hidden=!!r.length;$('#cnone p').textContent=r.length?'':'No products match these filters.';$('#fbtn').textContent=n?`Filters (${n})`:'Filters'};
 /* the picture beside the heading: a photo for a division, or one hero product on its colour */
 const PIC={all:'hero-m-1000',w:'washroom-1400',k:'workplace-1400',dispensers:'ban-dispensers',tissue:'ban-tissue',chem:'ban-chem',gloves:'ban-gloves'},STAR={hand:'564508',laundry:'stainblaster-starter-kit',kitchen:'solid-power-xl',tools:'mop-bucket-35-quart-yellow',machine:'i-mop-40-pro-240v-uk',air:'563000',clean:'36072',cloth:'652008'};
@@ -39,7 +41,7 @@ const page=()=>{if(location.hash==='#sensor'){location.replace(U('smart-washroom
 $('#ct').textContent=t;$('#crumb').textContent=t;$('#ctop').dataset.g=g;document.title=t+' | Aadit eHS';$$('.cint').forEach(p=>p.hidden=!!type||p.dataset.for!==biz);
 $('#csmart').hidden=biz!=='w';banner_(type||biz||'all',g);
 $('#types').replaceChildren(...[[g?(g==='w'?'washroom':'workplace'):'all',g?'All '+NAMES[g].toLowerCase():'All'],...TYPES.filter(x=>!g||x[2]===g)].map(([k,n])=>{const a=document.createElement('a');a.href=k==='sensor'?U('smart-washroom'):'#'+k;a.textContent=n;if(k===type||(!type&&(k===h||(k==='all'&&!biz&&!find&&!cert&&!made))))a.setAttribute('aria-current','page');return a}));
-filters();list_()};
+made_=made;filters();list_();also(find,true)};
 const panel=o=>{$('#filters').classList.toggle('open',o);$('#fbtn').setAttribute('aria-expanded',o)};
 $('#cmore').onclick=()=>{const n=from=shown;shown+=STEP;list_();$('#cgrid').children[n]?.querySelector('a').focus({preventScroll:true})};$('#sort').onchange=()=>{shown=STEP;list_()};$('#creset').onclick=clear;
 $('#fbtn').onclick=()=>panel(!$('#filters').classList.contains('open'));
