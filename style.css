@@ -404,3 +404,26 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 .grid .tile .opt a.more,.tile:has(.opt) .opt a.more{padding:0 4px;display:inline-flex;flex:none;flex-direction:row;height:auto;min-height:32px;width:auto}.grid .tile .opt.mo a.more,.tile:has(.opt) .opt.mo a.more{padding:0}.sizes div+.lbl{margin-top:16px}
 /* 31 Dec: My List note and undo, the line to the other kind of result */
 #l-f textarea{resize:vertical;min-height:72px}#l-u{margin-top:16px}#l-z[hidden],#l-u[hidden],#l-c[hidden],#g-sw[hidden]{display:none}#also{display:flex;align-items:center;min-height:52px;padding:0 var(--m) 0 12px;font-size:16px}@media(max-width:1000px){#also{padding-left:var(--m)}}#l-f textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--ink);border-radius:0;padding:10px 12px;width:100%}#l-f textarea::placeholder{color:var(--ink-soft);opacity:1}
+/* 31 Dec: design check */
+.cs tr.gr{display:table-row}.cs .gr th{text-align:left}
+#cban:empty{display:block}
+.stories>ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cwrap>div:has(>#cmore[hidden]){padding-bottom:clamp(48px,7vh,72px)}
+.cats .sec{font-size:clamp(32px,3.2vw,56px)}.cats .cl-l h2,.cth .sec{padding-bottom:24px}
+.contact h2{font-size:clamp(32px,4vw,68px);margin-bottom:28px}
+.tile:not(:has(.opt)) .c{min-height:54px}
+@media(min-width:768px){.opt.co{padding-left:24px}}
+@media(min-width:1001px){.shots:not(.n3){position:sticky;top:var(--bar)}}
+@media(min-width:768px) and (max-width:1000px){.about img{aspect-ratio:1.5;max-height:none;object-position:50% 30%}}
+@media(max-width:767px){.stories>ul{grid-template-columns:minmax(0,1fr)}.stories,.ehs,.hrs,.show,.gcat,.sms,.smg,.smp,.smd,.smq,.jw,.jro,.tl,.tm,.cert,.appr{padding-top:64px}.ghow{padding-top:64px;padding-bottom:64px}.products:not(.w){padding-top:64px}.opt.co{padding-left:16px}
+.hrs{display:flex;flex-direction:column}.hh{display:contents}.hrs .sec{padding:0 var(--m)!important}.hrs>.svc:not(.n){order:0;margin-top:10px}.hrs .hh .btn{order:1;align-self:flex-start;margin:20px var(--m) 0}.hrs .big2{order:2}.hrs .svc.n{order:3}.hrs .why{order:4}}
+/* small movements: the same speed and curve everywhere */
+#abm a,#cl-th button,.cgift,.cl-l>ul>li,.cl-l summary,.csm,.gcl a,.gp,.lbl a,.opt button,.sizes a,.tabs button,.types a,.chips button,#chosen button{transition:background-color .2s,color .2s,border-color .2s}
+.btn,.add,.opt button,.sizes a,.arrows button,.ask,.gp,.load{-webkit-tap-highlight-color:transparent}
+@media(prefers-reduced-motion:no-preference){.btn,.tile .add,.arrows button,.opt button,.sizes a{transition:background-color .2s,color .2s,border-color .2s,transform .16s cubic-bezier(.2,.7,.2,1)}.btn:active,.tile .add:active,.arrows button:active,.opt button:active,.sizes a:active{transform:scale(.96)}
+@supports(interpolate-size:allow-keywords){:root{interpolate-size:allow-keywords}details::details-content{block-size:0;overflow:clip;transition:block-size .32s cubic-bezier(.2,.7,.2,1),content-visibility .32s allow-discrete}details[open]::details-content{block-size:auto}}}
+/* space is kept while a list is being made, so the page does not jump */
+#cw:empty,#pp:empty,#cgrid:empty{min-height:110vh}#cl-th:empty{min-height:560px}#cl-b:empty{min-height:360px}
+.mega .hb a{padding-left:var(--m)}
+@media(max-width:1000px){.mega .col .lbl:not(:first-child),.mega .col~.col .lbl{margin-top:16px}}
+@media(max-width:1000px) and (min-width:601px){.gcl .gwide{display:grid;grid-template-columns:1fr}.gcl .gwide img{aspect-ratio:2.4;height:auto;width:100%}.gcl .gwide>div{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}.gcl .gwide h3,.gcl .gwide p{grid-column:1/-1}.gcl .gwide small{white-space:nowrap}}
