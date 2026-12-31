@@ -400,3 +400,5 @@ body:has(.gbar:not([hidden])) #toast{bottom:92px}
 ::-webkit-scrollbar{width:14px;height:12px}::-webkit-scrollbar-track{background:var(--green-100)}::-webkit-scrollbar-thumb{background:var(--green-600);border:3px solid var(--green-100);border-radius:9px;min-height:48px}::-webkit-scrollbar-thumb:hover,::-webkit-scrollbar-thumb:active{background:var(--orange-500)}::-webkit-scrollbar-corner{background:var(--green-100)}
 html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 .tile{min-width:0}.tile .c,.tile .n,.info .code{overflow-wrap:anywhere}@media(max-width:420px){.rel .head{flex-wrap:wrap}}
+.opt .more{min-width:32px;height:32px;padding:0 4px;display:inline-flex;align-items:center;font-size:15px;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}.opt.mo .more{padding:0}@media(max-width:767px){.opt .more{min-width:40px;height:44px}}
+.grid .tile .opt a.more,.tile:has(.opt) .opt a.more{padding:0 4px;display:inline-flex;flex:none;flex-direction:row;height:auto;min-height:32px;width:auto}.grid .tile .opt.mo a.more,.tile:has(.opt) .opt.mo a.more{padding:0}.sizes div+.lbl{margin-top:16px}
