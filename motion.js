@@ -45,5 +45,5 @@ const put=v=>{tx=innerWidth*.085+8;ty=clamp(v.clientY,f.offsetHeight/2+20,innerH
 
 /* 7. small replies: customer logos after a filter, and the My List number */
 $$('.customers .tabs button').concat($('#cu-all')||[]).forEach(b=>b.addEventListener('click',()=>{[...$$('.customers .logos li')].filter(l=>l.offsetParent).forEach((l,i)=>l.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:320,delay:Math.min(i*12,380),easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}))}));
-const n=$('#count');if(n)new MutationObserver(()=>n.animate([{transform:'scale(1)'},{transform:'scale(1.45)'},{transform:'scale(1)'}],{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'})).observe(n,{childList:true});
+const n=$('#count');if(n)new MutationObserver(()=>n.animate([{scale:1},{scale:1.25},{scale:1}],{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'})).observe(n,{childList:true});
 ask()})();

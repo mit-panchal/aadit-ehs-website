@@ -439,7 +439,7 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 /* 1 Jan: less empty space, a smaller chat, the search icon and the list number */
 #search-btn{min-width:44px;justify-content:center}#search-btn,#search-btn:hover{background:none}#search-btn:hover{color:var(--green-600)}
 .tools{align-items:center}#list-btn{gap:0;padding-right:4px}
-.count{min-width:18px;height:18px;padding:0 5px;font-size:12px;line-height:1;align-self:center;margin:0 0 0 3px;transform:translateY(-9px)}
+.count{min-width:18px;height:18px;padding:0 5px;font-size:12px;line-height:1;align-self:center;margin:0 0 0 3px;translate:0 -9px}.count.z{background:#fff;color:var(--green-700);box-shadow:inset 0 0 0 1px var(--green-600)}
 .chat{width:384px;height:auto;min-height:320px;max-height:min(600px,calc(100dvh - 100px))}
 .chat header{padding:4px 16px;gap:16px}.chat h2{font-size:var(--t2)}.chat header button{font-size:var(--t0);min-height:40px}
 .log{gap:12px;padding:12px 16px 16px}.chips{gap:6px;margin-top:10px}.chips button{min-height:32px;padding:4px 10px;font-size:var(--t0);line-height:1.25}
@@ -447,3 +447,10 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 .chat input,.chat form .btn{height:46px}
 @media(max-width:767px){.chat{width:auto;height:100dvh;max-height:none}.chips{gap:8px}.chips button{min-height:36px;padding:4px 12px}}
 .tools #search-btn{margin-right:-12px}.cats .cl-l:has(+.gcat){padding-bottom:0}@media(max-width:767px){.hw{gap:16px}.tools #search-btn{margin-right:-8px}}
+/* 1 Jan: check of the chat, the list number and the spacing */
+.tools :focus-visible{outline-offset:-4px}
+#ch-s button{min-height:36px;padding:6px 16px;font-size:var(--t0)}@media(max-width:767px){#ch-s button{min-height:40px}}
+@media(min-width:768px){#ch-s{position:absolute;left:0;right:0;bottom:47px;max-height:60%;background:#fff;border-top:1px solid var(--ink)}}
+@media(min-width:768px) and (max-height:560px){.chat{bottom:12px;max-height:calc(100dvh - 24px)}}
+.hrs,.customers,.ehs+.products{margin-top:0}
+.ghow{padding-bottom:calc(var(--pad) - 32px)}.lg{padding-bottom:40px}@media(max-width:767px){.ghow{padding-bottom:16px}.lg{padding-bottom:16px}}
